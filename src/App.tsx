@@ -64,6 +64,98 @@ const PORTFOLIO = [
   { id: 7, videoUrl: 'https://www.youtube.com/embed/ArfAOfRBuCY?rel=0&modestbranding=1&controls=1' }
 ];
 
+const TRUSTED = [
+  {
+    id: 'jdtlab',
+    handle: 'jdtlab',
+    role: 'Fitness Trainer',
+    followers: '21.7k',
+    image: '/jdtlab.jpg',
+    verified: true
+  },
+  {
+    id: 'paddythept',
+    handle: 'paddythept',
+    role: 'Padthana | Online Coach',
+    followers: '1,053',
+    image: '/paddythept.jpg',
+    verified: false
+  }
+];
+
+const VerifiedBadge = () => (
+  <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] shrink-0" aria-label="Verified account">
+    <path
+      fill="#0095F6"
+      d="M12.00 0.40 L14.51 2.63 L17.80 1.95 L18.86 5.14 L22.05 6.20 L21.37 9.49 L23.60 12.00 L21.37 14.51 L22.05 17.80 L18.86 18.86 L17.80 22.05 L14.51 21.37 L12.00 23.60 L9.49 21.37 L6.20 22.05 L5.14 18.86 L1.95 17.80 L2.63 14.51 L0.40 12.00 L2.63 9.49 L1.95 6.20 L5.14 5.14 L6.20 1.95 L9.49 2.63 Z"
+    />
+    <path
+      d="M7.6 12.2 L10.4 15 L16.2 9.2"
+      fill="none"
+      stroke="#ffffff"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+function TrustedCard({ item, index }: { item: typeof TRUSTED[number]; index: number; key?: any }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.12, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ y: -8, scale: 1.01 }}
+      className="group relative glass-premium rounded-3xl p-6 sm:p-7 overflow-hidden border border-white/[0.03]"
+    >
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+      <div className="absolute bottom-0 right-0 w-32 h-32 bg-apple-blue/5 blur-[80px] rounded-full translate-x-1/2 translate-y-1/2 group-hover:bg-apple-blue/15 transition-all duration-700" />
+
+      <div className="relative z-10 flex items-center gap-5">
+        <div
+          className="shrink-0 rounded-full p-[2px]"
+          style={{
+            background:
+              "conic-gradient(from 200deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75)"
+          }}
+        >
+          <div className="rounded-full p-[3px] bg-apple-bg">
+            <img
+              src={item.image}
+              alt={item.handle}
+              loading="lazy"
+              className="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div className="min-w-0 flex-1 flex flex-col lg:flex-row lg:items-center lg:gap-4">
+          <div className="min-w-0 lg:flex-1">
+            <div className="flex items-center gap-2">
+              <span className="text-xl sm:text-2xl font-bold tracking-tight text-white truncate">
+                {item.handle}
+              </span>
+              {item.verified && <VerifiedBadge />}
+            </div>
+            <p className="text-sm text-apple-sub/70 font-light mt-1 leading-snug">{item.role}</p>
+          </div>
+
+          <div className="mt-2.5 lg:mt-0 shrink-0 flex items-baseline gap-1.5 lg:block lg:text-right">
+            <p className="text-lg lg:text-[26px] font-bold tracking-tight text-white leading-none">
+              {item.followers}
+            </p>
+            <p className="text-[10px] uppercase tracking-[0.2em] text-apple-sub/50 lg:mt-1.5">
+              Followers
+            </p>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
 function ProjectBox({ videoUrl, aspectRatio = "aspect-[9/16]" }: { videoUrl: string; aspectRatio?: string; key?: any }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -471,7 +563,7 @@ export default function App() {
       </div>
 
       {/* Portfolio Showcase */}
-      <section id="portfolio" ref={targetRef} className="pt-32 pb-20 md:pb-36 px-6 relative overflow-hidden">
+      <section id="portfolio" ref={targetRef} className="pt-32 pb-10 md:pb-16 px-6 relative overflow-hidden">
         <VerticalGuide className="absolute top-0 left-1/2 -translate-x-1/2 opacity-60" height="h-32" />
         
         <motion.div style={{ opacity, scale }} className="max-w-7xl mx-auto">
@@ -508,9 +600,21 @@ export default function App() {
                 />
               )}
             </div>
+
+            {/* Trusted By: creators whose content is in the reel above */}
+            <div className="max-w-5xl w-full mt-9 md:mt-10">
+              <div className="text-center">
+                <span className="micro-label opacity-40 tracking-[0.4em]">Trusted by</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-2">
+                {TRUSTED.map((item, idx) => (
+                  <TrustedCard key={item.id} item={item} index={idx} />
+                ))}
+              </div>
+            </div>
           </div>
-          
-          <VerticalGuide className="mt-16 opacity-40" height="h-24" />
+
+          <VerticalGuide className="mt-6 opacity-40" height="h-12" />
         </motion.div>
       </section>
 
