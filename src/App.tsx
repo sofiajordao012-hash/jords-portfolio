@@ -58,16 +58,19 @@ const PORTFOLIO = [
   { id: 1, videoUrl: 'https://www.youtube.com/embed/mv1V7bz5wII?rel=0&modestbranding=1&controls=1' },
   { id: 2, videoUrl: 'https://www.youtube.com/embed/HpFbxT8utTM?rel=0&modestbranding=1&controls=1' },
   { id: 3, videoUrl: 'https://www.youtube.com/embed/QSpIJT3wmWs?rel=0&modestbranding=1&controls=1' },
-  { id: 4, videoUrl: 'https://www.youtube.com/embed/ArfAOfRBuCY?rel=0&modestbranding=1&controls=1' }
+  { id: 4, videoUrl: 'https://www.instagram.com/reel/DaKSoPTFceB/embed/' },
+  { id: 5, videoUrl: 'https://www.instagram.com/reel/DaPHTypFJxI/embed/' },
+  { id: 6, videoUrl: 'https://www.instagram.com/reel/DaMNZjBlNHb/embed/' },
+  { id: 7, videoUrl: 'https://www.youtube.com/embed/ArfAOfRBuCY?rel=0&modestbranding=1&controls=1' }
 ];
 
 function ProjectBox({ videoUrl, aspectRatio = "aspect-[9/16]" }: { videoUrl: string; aspectRatio?: string; key?: any }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const isYoutube = videoUrl.includes('youtube.com/embed');
+  const isEmbed = videoUrl.includes('youtube.com/embed') || videoUrl.includes('instagram.com');
 
   const togglePlay = () => {
-    if (isYoutube || !videoRef.current || !videoUrl) return;
+    if (isEmbed || !videoRef.current || !videoUrl) return;
     if (isPlaying) {
       videoRef.current.pause();
     } else {
@@ -88,10 +91,11 @@ function ProjectBox({ videoUrl, aspectRatio = "aspect-[9/16]" }: { videoUrl: str
       <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60 z-10 pointer-events-none" />
       
       {videoUrl ? (
-        isYoutube ? (
+        isEmbed ? (
           <iframe
             src={videoUrl}
             title="Project Video"
+            scrolling="no"
             className="absolute inset-0 w-full h-full border-0"
             allow="autoplay; encrypted-media; picture-in-picture"
             allowFullScreen
@@ -114,7 +118,7 @@ function ProjectBox({ videoUrl, aspectRatio = "aspect-[9/16]" }: { videoUrl: str
         </div>
       )}
 
-      {videoUrl && !isYoutube && !isPlaying && (
+      {videoUrl && !isEmbed && !isPlaying && (
         <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
           <div className="p-6 rounded-full bg-white/10 backdrop-blur-xl border border-white/20">
             <Play className="w-10 h-10 text-white fill-current" />
@@ -487,20 +491,20 @@ export default function App() {
           </div>
 
           <div className="flex flex-col gap-10 items-center">
-            {/* Top row: 3 vertical boxes centered */}
+            {/* Top rows: 6 vertical boxes centered, 3 per row */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl w-full">
-              {PORTFOLIO.slice(0, 3).map((item) => (
+              {PORTFOLIO.slice(0, 6).map((item) => (
                 <ProjectBox key={item.id} videoUrl={item.videoUrl} aspectRatio="aspect-[9/16]" />
               ))}
             </div>
 
             {/* Bottom row: 1 horizontal box centered */}
             <div className="max-w-5xl w-full">
-              {PORTFOLIO[3] && (
-                <ProjectBox 
-                  key={PORTFOLIO[3].id} 
-                  videoUrl={PORTFOLIO[3].videoUrl} 
-                  aspectRatio="aspect-video" 
+              {PORTFOLIO[6] && (
+                <ProjectBox
+                  key={PORTFOLIO[6].id}
+                  videoUrl={PORTFOLIO[6].videoUrl}
+                  aspectRatio="aspect-video"
                 />
               )}
             </div>
