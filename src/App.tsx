@@ -55,12 +55,12 @@ const SERVICES = [
 ];
 
 const PORTFOLIO = [
-  { id: 1, videoUrl: 'https://www.youtube.com/embed/mv1V7bz5wII?rel=0&modestbranding=1&controls=1' },
+  { id: 1, videoUrl: 'https://www.youtube.com/embed/QSpIJT3wmWs?rel=0&modestbranding=1&controls=1' },
   { id: 2, videoUrl: 'https://www.youtube.com/embed/HpFbxT8utTM?rel=0&modestbranding=1&controls=1' },
-  { id: 3, videoUrl: 'https://www.youtube.com/embed/QSpIJT3wmWs?rel=0&modestbranding=1&controls=1' },
-  { id: 4, videoUrl: 'https://www.instagram.com/reel/DaKSoPTFceB/embed/' },
-  { id: 5, videoUrl: 'https://www.instagram.com/reel/DaPHTypFJxI/embed/' },
-  { id: 6, videoUrl: 'https://www.instagram.com/reel/DaMNZjBlNHb/embed/' },
+  { id: 3, videoUrl: 'https://www.youtube.com/embed/mv1V7bz5wII?rel=0&modestbranding=1&controls=1' },
+  { id: 4, videoUrl: 'https://www.instagram.com/reel/Dc3yEMhIjc8/embed/' },
+  { id: 5, videoUrl: 'https://www.instagram.com/reel/DaKSoPTFceB/embed/' },
+  { id: 6, videoUrl: 'https://www.instagram.com/reel/DaPHTypFJxI/embed/' },
   { id: 7, videoUrl: 'https://www.youtube.com/embed/ArfAOfRBuCY?rel=0&modestbranding=1&controls=1' }
 ];
 
@@ -80,6 +80,22 @@ const TRUSTED = [
     followers: '1,053',
     image: '/paddythept.jpg',
     verified: false
+  },
+  {
+    id: 'moneycoachcurtis',
+    handle: 'moneycoachcurtis',
+    role: 'Money Coach',
+    followers: '8,219',
+    image: '/moneycoachcurtis.jpg',
+    verified: false
+  },
+  {
+    id: 'martygage',
+    handle: 'marty.gage',
+    role: 'Host of Manners Maketh Man Podcast',
+    followers: '4,262',
+    image: '/martygage.jpg',
+    verified: true
   }
 ];
 
