@@ -66,6 +66,14 @@ const PORTFOLIO = [
 
 const TRUSTED = [
   {
+    id: 'maurits',
+    handle: 'maurits',
+    role: 'Crypto Entrepreneur',
+    followers: '372k',
+    image: '/maurits.jpg',
+    verified: true
+  },
+  {
     id: 'jdtlab',
     handle: 'jdtlab',
     role: 'Fitness Trainer',
