@@ -148,6 +148,28 @@
   }
 }
 
+/* Phones and tablets: drop the effects that cost the most memory and barely show. */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .glass-premium {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .grain {
+    display: none;
+  }
+
+  /* !important: these override inline styles set by Motion */
+  .hero-title {
+    filter: none !important;
+  }
+
+  .portfolio-stage {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion, useInView, useScroll, useTransform } from 'motion/react';
 import { 
   Play, 
   Video, 
@@ -27,7 +27,7 @@ import {
   Building2,
   Gift
 } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const SERVICES = [
   {
@@ -181,9 +181,19 @@ function TrustedCard({ item, index }: { item: typeof TRUSTED[number]; index: num
 }
 
 function ProjectBox({ videoUrl, aspectRatio = "aspect-[9/16]" }: { videoUrl: string; aspectRatio?: string; key?: any }) {
+  const boxRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const isEmbed = videoUrl.includes('youtube.com/embed') || videoUrl.includes('instagram.com');
+
+  // Each embed is a whole page of its own; loading all of them at once crashes phones.
+  // Keep only the ones near the screen, and never drop one that is playing fullscreen.
+  const isNear = useInView(boxRef, { margin: '200px 0px' });
+  const [showEmbed, setShowEmbed] = useState(false);
+  useEffect(() => {
+    if (isNear) setShowEmbed(true);
+    else if (!boxRef.current?.contains(document.fullscreenElement)) setShowEmbed(false);
+  }, [isNear]);
 
   const togglePlay = () => {
     if (isEmbed || !videoRef.current || !videoUrl) return;
@@ -197,6 +207,7 @@ function ProjectBox({ videoUrl, aspectRatio = "aspect-[9/16]" }: { videoUrl: str
 
   return (
     <motion.div
+      ref={boxRef}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -208,14 +219,16 @@ function ProjectBox({ videoUrl, aspectRatio = "aspect-[9/16]" }: { videoUrl: str
       
       {videoUrl ? (
         isEmbed ? (
-          <iframe
-            src={videoUrl}
-            title="Project Video"
-            scrolling="no"
-            className="absolute inset-0 w-full h-full border-0"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-          />
+          showEmbed && (
+            <iframe
+              src={videoUrl}
+              title="Project Video"
+              scrolling="no"
+              className="absolute inset-0 w-full h-full border-0"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+            />
+          )
         ) : (
           <video
             ref={videoRef}
@@ -463,7 +476,7 @@ export default function App() {
             }}
             transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
             whileHover={{ scale: 1.01, transition: { duration: 0.4 } }}
-            className="text-[2.5rem] sm:text-7xl md:text-[9rem] font-bold tracking-tight mb-4 leading-[0.85] text-white pb-2 px-4 sm:px-16 overflow-visible select-none antialiased cursor-default block"
+            className="hero-title text-[2.5rem] sm:text-7xl md:text-[9rem] font-bold tracking-tight mb-4 leading-[0.85] text-white pb-2 px-4 sm:px-16 overflow-visible select-none antialiased cursor-default block"
           >
             <span className="block">Architecture</span>
             <span className="block">of <span className="text-gradient">Attention.</span></span>
@@ -590,7 +603,7 @@ export default function App() {
       <section id="portfolio" ref={targetRef} className="pt-32 pb-10 md:pb-16 px-6 relative overflow-hidden">
         <VerticalGuide className="absolute top-0 left-1/2 -translate-x-1/2 opacity-60" height="h-32" />
         
-        <motion.div style={{ opacity, scale }} className="max-w-7xl mx-auto">
+        <motion.div style={{ opacity, scale }} className="portfolio-stage max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-end mb-8 md:mb-16 gap-6">
             <div className="text-center w-full">
               <span className="micro-label opacity-40 tracking-[0.4em]">turning videos into experiences</span>
